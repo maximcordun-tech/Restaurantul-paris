@@ -783,8 +783,7 @@
   .dish-card {
     position: fixed; inset: 0; z-index: 250;
     display: grid; place-items: center; padding: 20px;
-    background: rgba(10,8,6,.55);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    background: rgba(10,8,6,.22);
     opacity: 1; transition: opacity .25s ease;
   }
   .dish-card[hidden] { display: none; }
@@ -793,10 +792,20 @@
     position: relative; display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: center;
     width: min(760px, 100%); max-height: calc(100vh - 40px); overflow-y: auto;
     padding: 30px;
-    border-radius: 26px; border: 1px solid rgba(255,255,255,.22);
-    background: linear-gradient(160deg, rgba(42,32,22,.92), rgba(18,14,10,.95));
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 30px 80px rgba(0,0,0,.5);
-    color: #EFE4C8;
+    /* liquid glass: the wheel and the photo show through, blurred */
+    border-radius: 30px; border: 1px solid rgba(255,255,255,.42);
+    background:
+      radial-gradient(120% 80% at 15% 0%, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 45%),
+      linear-gradient(150deg, rgba(255,255,255,.18) 0%, rgba(60,44,28,.30) 45%, rgba(30,22,14,.42) 100%);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    backdrop-filter: blur(26px) saturate(190%);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255,255,255,.65),
+      inset 0 -1px 0 rgba(255,255,255,.18),
+      inset 0 0 40px rgba(255,255,255,.08),
+      0 30px 80px rgba(0,0,0,.45);
+    color: #FFF6E2;
+    text-shadow: 0 1px 2px rgba(0,0,0,.45);
     animation: dc-in .3s var(--ease-out);
   }
   @keyframes dc-in { from { opacity: 0; transform: translateY(12px) scale(.97); } }
@@ -805,7 +814,20 @@
   .dc-name { margin: 8px 0 16px; font: 700 32px/1.05 "Cormorant Garamond", Georgia, serif; text-transform: uppercase; color: #FFF3D6; }
   .dc-label { margin: 0 0 6px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: rgba(239,228,200,.65); }
   .dc-ing { margin: 0 0 20px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-  .dc-ing li { padding: 6px 12px; border-radius: 999px; font-size: 14px; line-height: 1.2; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+  .dc-ing li {
+    padding: 6px 12px; border-radius: 999px; font-size: 14px; line-height: 1.2;
+    background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+    border: 1px solid rgba(255,255,255,.32);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .dc-label { color: rgba(255,246,226,.8) !important; }
+  .dc-foot { border-top-color: rgba(255,255,255,.3) !important; }
+  .dc-close {
+    background: linear-gradient(135deg, rgba(255,255,255,.3), rgba(255,255,255,.08)) !important;
+    border-color: rgba(255,255,255,.5) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
   .dc-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid rgba(217,180,92,.35); }
   .dc-price { font: 600 34px/1 "Cormorant Garamond", Georgia, serif; color: var(--gold); white-space: nowrap; }
   .dc-add {
